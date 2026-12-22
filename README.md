@@ -9,6 +9,57 @@
 - **统一检索**：每个会话附带轻量 `meta.json`，根目录通过 `index.jsonl` 提供跨工具、跨阶段的统一索引。
 - **安全且可研究**：凭据与个人隐私彻底不可逆脱敏；本地路径、主机拓扑与非公开项目名采用确定性假名映射，在守住隐私边界的同时保留跨会话的协作关联。
 
+## 数据集统计
+
+当前共收录 **820 个主会话**与 **803 个子代理会话**（合计 **1,623 条记录**），时间跨度 `2026-09-04` 至 `2026-12-22`。
+
+> 统计口径：从各会话脱敏日志中提取模型与推理等级（Claude Code 取 `assistant.effort`、Codex 取 `turn_context.effort`、Antigravity 取模型后缀、pi 取 `thinking_level_change.thinkingLevel`）；少数中途切换过模型或推理等级的会话（28 个主会话）按该会话中调用频次最高的主配置归类；Cursor 原始日志未记录模型与推理等级，部分仅含初始化元数据的空会话记为 `未记录`。
+
+| Agent | 模型 | 推理等级 | 主会话 | 子代理 | 合计 |
+| --- | --- | --- | ---: | ---: | ---: |
+| `antigravity` | `gemini-4-hydrogen-tiered` | `high` | 0 | 146 | 146 |
+| `antigravity` | `gemini-4-neon` | `xhigh` | 45 | 62 | 107 |
+| `antigravity` | `gemini-4-neon` | `high` | 63 | 6 | 69 |
+| `antigravity` | `gemini-4-neon` | `medium` | 43 | 9 | 52 |
+| `antigravity` | `claude-sonnet-5-5` | `high` | 2 | 5 | 7 |
+| `antigravity` | 未记录 | 未记录 | 1 | 1 | 2 |
+| `claude-code` | `claude-haiku-5-5` | `medium` | 1 | 224 | 225 |
+| `claude-code` | `claude-opus-5-5` | `high` | 87 | 121 | 208 |
+| `claude-code` | `claude-opus-5-5` | `xhigh` | 13 | 162 | 175 |
+| `claude-code` | `claude-opus-5-5` | `medium` | 87 | 6 | 93 |
+| `claude-code` | `claude-sonnet-5-5` | `high` | 29 | 1 | 30 |
+| `claude-code` | `claude-sonnet-5-5` | `medium` | 0 | 28 | 28 |
+| `claude-code` | `claude-haiku-5-5` | `low` | 0 | 18 | 18 |
+| `claude-code` | `claude-fable-5-2` | `medium` | 0 | 9 | 9 |
+| `claude-code` | `claude-opus-5-6` | `high` | 7 | 1 | 8 |
+| `claude-code` | `claude-opus-5-6` | `xhigh` | 5 | 0 | 5 |
+| `claude-code` | `claude-fable-5-2` | `xhigh` | 1 | 4 | 5 |
+| `claude-code` | 未记录 | 未记录 | 4 | 0 | 4 |
+| `claude-code` | `claude-opus-5-6` | `medium` | 2 | 0 | 2 |
+| `codex` | `gpt-6.2-astra` | `high` | 90 | 0 | 90 |
+| `codex` | `gpt-6.2-sol` | `high` | 76 | 0 | 76 |
+| `codex` | `gpt-6.2-astra` | `xhigh` | 33 | 0 | 33 |
+| `codex` | `gpt-6.1-sol` | `high` | 29 | 0 | 29 |
+| `codex` | `gpt-6.3-astra` | `high` | 15 | 0 | 15 |
+| `codex` | 未记录 | 未记录 | 14 | 0 | 14 |
+| `codex` | `gpt-6.3-astra` | `medium` | 13 | 0 | 13 |
+| `codex` | `gpt-6.3-astra` | `xhigh` | 10 | 0 | 10 |
+| `codex` | `gpt-6-astra` | `xhigh` | 7 | 0 | 7 |
+| `codex` | `gpt-6.2-sol` | `medium` | 2 | 0 | 2 |
+| `codex` | `gpt-6.2-sol` | `xhigh` | 2 | 0 | 2 |
+| `cursor` | 未记录 | 未记录 | 83 | 0 | 83 |
+| `pi` | `swe-2` | `max` | 29 | 0 | 29 |
+| `pi` | `deepseek-v4-flash` | `max` | 12 | 0 | 12 |
+| `pi` | `deepseek-v4.1-flash` | `max` | 6 | 0 | 6 |
+| `pi` | `gemini-3.8-flash` | `high` | 2 | 0 | 2 |
+| `pi` | `gemini-4-neon` | `high` | 2 | 0 | 2 |
+| `pi` | `claude-sonnet-5-5` | `high` | 1 | 0 | 1 |
+| `pi` | `deepseek-v4.1-flash` | `high` | 1 | 0 | 1 |
+| `pi` | `gemini-4-neon` | `xhigh` | 1 | 0 | 1 |
+| `pi` | `gpt-5.6-sol` | `medium` | 1 | 0 | 1 |
+| `pi` | `grok-4.6` | `xhigh` | 1 | 0 | 1 |
+| **合计** | — | — | **820** | **803** | **1,623** |
+
 ## 目录结构
 
 ```text
