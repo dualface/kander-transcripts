@@ -17,6 +17,7 @@
 | HTTP 敏感头 | `Authorization`、`Proxy-Authorization`、`Cookie`、`Set-Cookie`、`X-Api-Key` 等头值 | `[REDACTED:AUTH_HEADER]` |
 | 个人隐私（PII） | 个人邮箱（非明确公开白名单）、手机号、身份证号、真实姓名、住址、个人社交账号 | `[REDACTED:EMAIL]` / `[REDACTED:PHONE]` / `[REDACTED:PII]` |
 | 账单与支付信息 | 支付订单号、卡号、账单密钥、内部计费凭据 | `[REDACTED:BILLING]` |
+| 账号与租户标识 | Agent 平台账号/组织 UUID（如 `accountUuid`、`organizationUuid`） | `[REDACTED:ACCOUNT_ID]`（或整行剔除 `session-owner` 记录） |
 | 公网/私密外部地址 | 个人服务器公网 IP、非公开内部域名、带凭据的远程 URL | `[REDACTED:IP]` / `[REDACTED:PRIVATE_DOMAIN]` |
 
 规则要求：
@@ -78,7 +79,7 @@
 每次新增或修改 `transcripts/` 内容，在 `git commit` 之前必须全部通过以下 4 项检查：
 
 1. **结构完整性校验**
-   - 所有 `.json` / `.jsonl`（含 `.jsonl.gz` 解压后逐行）均能被标准 JSON 解析器无错解析。
+   - 所有 `.json` / `.jsonl`（含分片与子代理文件）均能被标准 JSON 解析器无错解析，且任意单文件不超过 50 MiB（硬上限 95 MiB）。
    - 所有 `meta.json` 符合 [docs/schema.md](schema.md) 必填字段与类型约束。
    - 根目录 `index.jsonl` 已重新生成且与 `transcripts/` 目录一一对应。
 2. **凭据与高熵扫描**

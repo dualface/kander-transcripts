@@ -1,0 +1,46 @@
+{
+  "kander_repo_paths": [
+    "/home/alice/works/kander"
+  ],
+  "kander_worktree_hashes": [
+    "0000000000000000000000000000000000000000000000000000000000000000"
+  ],
+  "other_worktree_hashes": [],
+  "excluded_path_substrings": [
+    "kander-commercial",
+    "kander-transcripts"
+  ],
+  "usernames": [
+    "alice"
+  ],
+  "home_dirs": [
+    "/home/alice",
+    "/Users/alice",
+    "C:\\Users\\alice"
+  ],
+  "hosts": [
+    "dev-box-01",
+    "build-host-02"
+  ],
+  "private_projects": [
+    "acme-internal"
+  ],
+  "private_domains": [
+    "internal.example.net"
+  ],
+  "email_allowlist": [
+    "noreply@anthropic.com",
+    "noreply@github.com"
+  ],
+  "ip_allowlist": [
+    "127.0.0.1",
+    "0.0.0.0",
+    "255.255.255.255",
+    "8.8.8.8",
+    "1.1.1.1"
+  ],
+  "extra_secret_literals": [],
+  "map_file": "redaction-map.local.json",
+  "state_file": "ingest-state.local.json",
+  "max_part_bytes": 47185920
+}

@@ -4,7 +4,8 @@
 
 ## 设计原则
 
-- **保留原貌**：保留脱敏后的各 Agent 原始结构化日志（如 JSONL / JSON），尽量不破坏工具调用、返回载荷、时间戳与会话层级，避免转换失真。
+- **收录范围**：仅收录开源 **Kander** 仓库及其外部工作树产生的有效开发会话，排除商业版及其他非开源项目，并过滤自动记忆压缩等机械后台单轮调用。
+- **保留原貌**：以纯文本 `.jsonl` 保留脱敏后的各 Agent 原始结构化日志（Antigravity 使用完整版 `transcript_full.jsonl`；Claude Code 剔除仅用于传输调试与账号绑定的内部冗余行），便于随时追加、增量 diff 与 `rg`/`jq` 直接分析。
 - **统一检索**：每个会话附带轻量 `meta.json`，根目录通过 `index.jsonl` 提供跨工具、跨阶段的统一索引。
 - **安全且可研究**：凭据与个人隐私彻底不可逆脱敏；本地路径、主机拓扑与非公开项目名采用确定性假名映射，在守住隐私边界的同时保留跨会话的协作关联。
 
@@ -18,13 +19,13 @@ kander-transcripts/
 ├── docs/
 │   ├── schema.md              # 目录命名、meta.json 与 index.jsonl 字段规范
 │   └── redaction.md           # 三级脱敏规范、占位符约定与入库门禁清单
-├── scripts/                   # 脱敏、索引生成与防泄漏校验脚本（按需维护）
+├── scripts/                   # 脱敏采集、索引生成与防泄漏校验脚本
 └── transcripts/
     └── <YYYY>/
         └── <MM>/
             └── <YYYYMMDD>-<agent>-<short-id>/
                 ├── meta.json          # 会话元数据与脱敏统计
-                ├── transcript.<ext>   # 脱敏后的原始结构化日志（支持 .jsonl / .json / .jsonl.gz）
+                ├── transcript.jsonl   # 脱敏后的纯文本结构化日志（超 45 MiB 按行分片为 transcript.part001.jsonl 等）
                 └── subagents/         # 可选：主会话派生的子代理脱敏日志
 ```
 

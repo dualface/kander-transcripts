@@ -28,15 +28,24 @@ transcripts/<YYYY>/<MM>/<YYYYMMDD>-<agent>-<short-id>/
 ```text
 <YYYYMMDD>-<agent>-<short-id>/
 ├── meta.json               # 必填：轻量元数据
-├── transcript.jsonl        # 必填：主会话脱敏日志（实际文件名由 meta.json 的 file 字段声明）
+├── transcript.jsonl        # 必填：主会话脱敏纯文本日志（单文件 <= 45 MiB）
+│                           # 若超过 45 MiB，按行切分为 transcript.part001.jsonl, transcript.part002.jsonl, ...
 └── subagents/              # 可选：独立的子代理脱敏日志文件
     └── <sub-id>.jsonl
 ```
 
-### 大文件与压缩
+### 大文件纯文本分片（不压缩）
 
-- 默认直接存储未压缩文本（`.jsonl` / `.json`），方便 `rg`、`jq` 直接检索与查看差异。
-- 若单个脱敏后的主日志或子代理日志超过 **50 MiB**，使用 gzip 压缩存储为 `transcript.jsonl.gz`（或 `transcript.json.gz`），并在 `meta.json` 的 `file` 字段中填写实际文件名。
+- 全部日志均以**未压缩纯文本 `.jsonl`** 存储，便于持续向末尾追加记录、`rg`/`jq` 直接检索以及 Git 增量 delta 压缩。
+- 当单个脱敏后的日志超过 **45 MiB**（低于 GitHub 50 MiB 警告线）时，按完整 JSONL 行边界切分为 `transcript.part001.jsonl`、`transcript.part002.jsonl`、...（每片不超过 45 MiB）；追加新记录时只需向最后一个分片末尾写入，不改动历史分片。
+- `meta.json` 使用 `files` 数组按顺序列出主日志分片路径（常规单文件时为 `["transcript.jsonl"]`）。
+
+### 收录与格式细则
+
+- **收录范围**：仅收录开源 `kander` 仓库及其关联的 Kander 客户端外部 worktree 会话，排除商业版及其他使用 Kander 编排的外部项目。
+- **噪音过滤**：跳过无实际用户输入的空会话与自动化后台工具调用（如记忆压缩器单轮调用）。
+- **Claude Code**：剔除内部传输/调试与账号绑定记录（`api-request-blob`、`api-request-shape`、`api-request`、`data-flow-records`、`atis-latch`、`session-owner`），完整保留对话、思考、工具调用、附件与独立子代理日志。
+- **Antigravity**：优先归档未截断的 `transcript_full.jsonl`。
 
 ### 子代理日志归档
 
@@ -59,7 +68,7 @@ transcripts/<YYYY>/<MM>/<YYYYMMDD>-<agent>-<short-id>/
 | `started_at` | string | 是 | 会话开始时间，ISO-8601 带时区格式（如 `2026-12-15T10:20:00+08:00`） |
 | `ended_at` | string \| null | 否 | 会话结束时间，ISO-8601 带时区格式 |
 | `source_format` | string | 是 | 原始日志格式标识（如 `claude-code-jsonl`、`codex-jsonl`、`antigravity-jsonl`、`cursor-json`） |
-| `file` | string | 是 | 主日志文件相对当前会话目录的文件名（如 `transcript.jsonl`、`transcript.jsonl.gz`） |
+| `files` | string[] | 是 | 主日志文件列表（相对当前会话目录，常规为 `["transcript.jsonl"]`，分片时按顺序排列） |
 | `subagents` | object[] | 否 | 独立子代理文件列表；无独立文件时省略或为空数组 |
 | `project_scope` | string | 是 | 所属项目范围，本仓库默认为 `"kander"` |
 | `phase` | string \| null | 否 | Kander 开发阶段（如 `"v1"`、`"v2"`、`"formal"`、`"refactor"`、`"ops"`） |
@@ -85,7 +94,7 @@ transcripts/<YYYY>/<MM>/<YYYYMMDD>-<agent>-<short-id>/
 | --- | --- | --- | --- |
 | `turns` | integer \| null | 否 | 用户/助手交互轮数 |
 | `tool_calls` | integer \| null | 否 | 工具调用总次数 |
-| `bytes` | integer | 是 | 脱敏后主日志文件字节数（若压缩则为解压前或文件实际字节数，固定记录磁盘文件字节数） |
+| `bytes` | integer | 是 | 脱敏后主日志全部文件总字节数 |
 
 #### `redaction` 对象
 
@@ -107,7 +116,7 @@ transcripts/<YYYY>/<MM>/<YYYYMMDD>-<agent>-<short-id>/
   "started_at": "2026-12-15T10:20:00+08:00",
   "ended_at": "2026-12-15T11:45:00+08:00",
   "source_format": "codex-jsonl",
-  "file": "transcript.jsonl",
+  "files": ["transcript.jsonl"],
   "subagents": [
     {
       "id": "sub-9f8e7d6c",
@@ -151,7 +160,7 @@ transcripts/<YYYY>/<MM>/<YYYYMMDD>-<agent>-<short-id>/
 - 单行包含字段：
   - `id`
   - `path`（相对仓库根目录的会话目录路径，如 `transcripts/2026/12/20261215-codex-a1b2c3d4`）
-  - `file`（主日志文件名）
+  - `files`（主日志文件列表）
   - `agent`
   - `models`
   - `started_at`
