@@ -58,3 +58,8 @@ jq -s 'sort_by(-(.stats.tool_calls // 0)) | .[:10][] | "\(.stats.tool_calls)\t\(
 - 内嵌的二进制截图默认剥离为占位标记；与 Kander 开发无关的私有上下文按段裁剪为 `[OMITTED:OFF_TOPIC_PRIVATE]`。
 
 如果你在任何已公开文件中发现疑似遗漏的敏感信息，请勿公开转发细节，请直接通过仓库安全渠道或联系维护者及时清理并重写历史。
+
+## 许可协议
+
+本仓库基于 [MIT License](LICENSE) 开源。
+
