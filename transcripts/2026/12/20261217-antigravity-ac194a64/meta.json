@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "id": "20261217-antigravity-ac194a64",
+  "agent": "antigravity",
+  "agent_version": null,
+  "models": [
+    "claude-sonnet-5-5-high"
+  ],
+  "started_at": "2026-12-17T10:33:58+08:00",
+  "ended_at": "2026-12-17T10:45:20+08:00",
+  "source_format": "antigravity-full-jsonl",
+  "files": [
+    "transcript.jsonl"
+  ],
+  "subagents": [
+    {
+      "id": "sub-48c5ebc4",
+      "file": "subagents/sub-48c5ebc4.jsonl",
+      "role": "self",
+      "models": [
+        "claude-sonnet-5-5-high"
+      ]
+    }
+  ],
+  "project_scope": "kander",
+  "phase": "v2",
+  "role": null,
+  "title": "Local Webui V2 Task",
+  "summary": "使用 antigravity 进行的 Kander 开发会话，阶段：v2。",
+  "tags": [
+    "antigravity",
+    "orchestration"
+  ],
+  "stats": {
+    "turns": 1,
+    "tool_calls": 73,
+    "bytes": 530085
+  },
+  "redaction": {
+    "policy_version": 1,
+    "redacted_at": "2026-12-22T22:23:56+08:00",
+    "counts": {
+      "secrets": 0,
+      "pii": 0,
+      "paths": 116,
+      "hosts": 1,
+      "private_projects": 25,
+      "omitted_blocks": 4
+    }
+  }
+}

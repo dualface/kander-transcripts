@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "id": "20261215-antigravity-eb53008f",
+  "agent": "antigravity",
+  "agent_version": null,
+  "models": [
+    "gemini-4-neon-medium"
+  ],
+  "started_at": "2026-12-15T11:40:27+08:00",
+  "ended_at": "2026-12-15T13:28:17+08:00",
+  "source_format": "antigravity-full-jsonl",
+  "files": [
+    "transcript.jsonl"
+  ],
+  "subagents": [],
+  "project_scope": "kander",
+  "phase": "v2",
+  "role": "worker",
+  "title": "Fix Rules Reference Negation Scope",
+  "summary": "使用 antigravity 进行的 Kander 开发会话，阶段：v2，角色：worker。",
+  "tags": [
+    "antigravity",
+    "worktree"
+  ],
+  "stats": {
+    "turns": 1,
+    "tool_calls": 154,
+    "bytes": 840461
+  },
+  "redaction": {
+    "policy_version": 1,
+    "redacted_at": "2026-12-22T22:23:56+08:00",
+    "counts": {
+      "secrets": 0,
+      "pii": 0,
+      "paths": 329,
+      "hosts": 4,
+      "private_projects": 32,
+      "omitted_blocks": 1
+    }
+  }
+}

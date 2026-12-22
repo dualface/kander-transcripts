@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "id": "20261214-antigravity-50043587",
+  "agent": "antigravity",
+  "agent_version": null,
+  "models": [
+    "gemini-4-neon-xhigh"
+  ],
+  "started_at": "2026-12-14T21:27:38+08:00",
+  "ended_at": "2026-12-14T22:00:57+08:00",
+  "source_format": "antigravity-full-jsonl",
+  "files": [
+    "transcript.jsonl"
+  ],
+  "subagents": [
+    {
+      "id": "sub-34cdb0f8",
+      "file": "subagents/sub-34cdb0f8.jsonl",
+      "role": "research",
+      "models": [
+        "gemini-4-neon-xhigh"
+      ]
+    }
+  ],
+  "project_scope": "kander",
+  "phase": null,
+  "role": null,
+  "title": "Kander Agent 遣散失败问题",
+  "summary": "使用 antigravity 进行的 Kander 开发会话。",
+  "tags": [
+    "antigravity"
+  ],
+  "stats": {
+    "turns": 3,
+    "tool_calls": 94,
+    "bytes": 712988
+  },
+  "redaction": {
+    "policy_version": 1,
+    "redacted_at": "2026-12-22T22:23:56+08:00",
+    "counts": {
+      "secrets": 0,
+      "pii": 0,
+      "paths": 365,
+      "hosts": 2,
+      "private_projects": 19,
+      "omitted_blocks": 2
+    }
+  }
+}

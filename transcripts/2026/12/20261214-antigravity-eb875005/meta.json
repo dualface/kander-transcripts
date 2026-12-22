@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "id": "20261214-antigravity-eb875005",
+  "agent": "antigravity",
+  "agent_version": null,
+  "models": [
+    "gemini-4-neon-high"
+  ],
+  "started_at": "2026-12-14T22:11:32+08:00",
+  "ended_at": "2026-12-15T08:39:52+08:00",
+  "source_format": "antigravity-full-jsonl",
+  "files": [
+    "transcript.jsonl"
+  ],
+  "subagents": [],
+  "project_scope": "kander",
+  "phase": "v2",
+  "role": null,
+  "title": "Orchestrate 3 Kanban Tasks",
+  "summary": "使用 antigravity 进行的 Kander 开发会话，阶段：v2。",
+  "tags": [
+    "antigravity",
+    "formal",
+    "orchestration",
+    "release"
+  ],
+  "stats": {
+    "turns": 4,
+    "tool_calls": 602,
+    "bytes": 2460109
+  },
+  "redaction": {
+    "policy_version": 1,
+    "redacted_at": "2026-12-22T22:23:56+08:00",
+    "counts": {
+      "secrets": 0,
+      "pii": 4,
+      "paths": 1422,
+      "hosts": 99,
+      "private_projects": 96,
+      "omitted_blocks": 5
+    }
+  }
+}

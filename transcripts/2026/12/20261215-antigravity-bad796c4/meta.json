@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "id": "20261215-antigravity-bad796c4",
+  "agent": "antigravity",
+  "agent_version": null,
+  "models": [
+    "gemini-4-neon-xhigh"
+  ],
+  "started_at": "2026-12-15T02:10:57+08:00",
+  "ended_at": "2026-12-15T08:42:43+08:00",
+  "source_format": "antigravity-full-jsonl",
+  "files": [
+    "transcript.jsonl"
+  ],
+  "subagents": [
+    {
+      "id": "sub-e4d27ce1",
+      "file": "subagents/sub-e4d27ce1.jsonl",
+      "role": "self",
+      "models": [
+        "gemini-4-neon-xhigh"
+      ]
+    },
+    {
+      "id": "sub-cca76305",
+      "file": "subagents/sub-cca76305.jsonl",
+      "role": "self",
+      "models": [
+        "gemini-4-neon-xhigh"
+      ]
+    },
+    {
+      "id": "sub-01a982be",
+      "file": "subagents/sub-01a982be.jsonl",
+      "role": "self",
+      "models": [
+        "gemini-4-neon-xhigh"
+      ]
+    },
+    {
+      "id": "sub-24f17162",
+      "file": "subagents/sub-24f17162.jsonl",
+      "role": "self",
+      "models": [
+        "gemini-4-neon-xhigh"
+      ]
+    },
+    {
+      "id": "sub-0fe297bb",
+      "file": "subagents/sub-0fe297bb.jsonl",
+      "role": "self",
+      "models": [
+        "gemini-4-neon-xhigh"
+      ]
+    }
+  ],
+  "project_scope": "kander",
+  "phase": "v2",
+  "role": "worker",
+  "title": "Execute Kanban Task 20261214",
+  "summary": "使用 antigravity 进行的 Kander 开发会话，阶段：v2，角色：worker。",
+  "tags": [
+    "antigravity",
+    "worktree"
+  ],
+  "stats": {
+    "turns": 3,
+    "tool_calls": 318,
+    "bytes": 1759865
+  },
+  "redaction": {
+    "policy_version": 1,
+    "redacted_at": "2026-12-22T22:23:56+08:00",
+    "counts": {
+      "secrets": 4,
+      "pii": 74,
+      "paths": 1336,
+      "hosts": 111,
+      "private_projects": 190,
+      "omitted_blocks": 9
+    }
+  }
+}

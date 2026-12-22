@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "id": "20261219-antigravity-d492e162",
+  "agent": "antigravity",
+  "agent_version": null,
+  "models": [
+    "gemini-4-neon-high"
+  ],
+  "started_at": "2026-12-19T18:15:08+08:00",
+  "ended_at": "2026-12-19T20:09:05+08:00",
+  "source_format": "antigravity-full-jsonl",
+  "files": [
+    "transcript.jsonl"
+  ],
+  "subagents": [],
+  "project_scope": "kander",
+  "phase": "v2",
+  "role": "worker",
+  "title": "Kanban Task 20261219 Overview Switch",
+  "summary": "使用 antigravity 进行的 Kander 开发会话，阶段：v2，角色：worker。",
+  "tags": [
+    "antigravity",
+    "worktree"
+  ],
+  "stats": {
+    "turns": 6,
+    "tool_calls": 281,
+    "bytes": 1907042
+  },
+  "redaction": {
+    "policy_version": 1,
+    "redacted_at": "2026-12-22T22:23:56+08:00",
+    "counts": {
+      "secrets": 1,
+      "pii": 0,
+      "paths": 438,
+      "hosts": 15,
+      "private_projects": 69,
+      "omitted_blocks": 2
+    }
+  }
+}

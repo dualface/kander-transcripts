@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "id": "20261222-antigravity-49c30443",
+  "agent": "antigravity",
+  "agent_version": null,
+  "models": [
+    "gemini-4-neon-high"
+  ],
+  "started_at": "2026-12-22T12:49:36+08:00",
+  "ended_at": "2026-12-22T13:20:45+08:00",
+  "source_format": "antigravity-full-jsonl",
+  "files": [
+    "transcript.jsonl"
+  ],
+  "subagents": [],
+  "project_scope": "kander",
+  "phase": "v2",
+  "role": "worker",
+  "title": "Execute Kanban Task 20261222-live-store-external-reader-crash-v2-task",
+  "summary": "使用 antigravity 进行的 Kander 开发会话，阶段：v2，角色：worker。",
+  "tags": [
+    "antigravity",
+    "worktree"
+  ],
+  "stats": {
+    "turns": 1,
+    "tool_calls": 159,
+    "bytes": 1125973
+  },
+  "redaction": {
+    "policy_version": 1,
+    "redacted_at": "2026-12-22T22:23:56+08:00",
+    "counts": {
+      "secrets": 0,
+      "pii": 1,
+      "paths": 646,
+      "hosts": 3,
+      "private_projects": 18,
+      "omitted_blocks": 1
+    }
+  }
+}

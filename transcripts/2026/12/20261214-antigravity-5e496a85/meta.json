@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "id": "20261214-antigravity-5e496a85",
+  "agent": "antigravity",
+  "agent_version": null,
+  "models": [
+    "gemini-4-neon-xhigh"
+  ],
+  "started_at": "2026-12-14T16:17:19+08:00",
+  "ended_at": "2026-12-14T17:00:11+08:00",
+  "source_format": "antigravity-full-jsonl",
+  "files": [
+    "transcript.jsonl"
+  ],
+  "subagents": [
+    {
+      "id": "sub-30c51915",
+      "file": "subagents/sub-30c51915.jsonl",
+      "role": "self",
+      "models": [
+        "gemini-4-neon-xhigh"
+      ]
+    }
+  ],
+  "project_scope": "kander",
+  "phase": "v2",
+  "role": null,
+  "title": "Kander-V2 功能缺口分析",
+  "summary": "使用 antigravity 进行的 Kander 开发会话，阶段：v2。",
+  "tags": [
+    "antigravity"
+  ],
+  "stats": {
+    "turns": 2,
+    "tool_calls": 163,
+    "bytes": 1531772
+  },
+  "redaction": {
+    "policy_version": 1,
+    "redacted_at": "2026-12-22T22:23:56+08:00",
+    "counts": {
+      "secrets": 1,
+      "pii": 0,
+      "paths": 2056,
+      "hosts": 32,
+      "private_projects": 160,
+      "omitted_blocks": 2
+    }
+  }
+}

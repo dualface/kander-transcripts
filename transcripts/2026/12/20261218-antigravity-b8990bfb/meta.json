@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "id": "20261218-antigravity-b8990bfb",
+  "agent": "antigravity",
+  "agent_version": null,
+  "models": [
+    "gemini-4-neon-high"
+  ],
+  "started_at": "2026-12-18T18:43:14+08:00",
+  "ended_at": "2026-12-18T19:05:05+08:00",
+  "source_format": "antigravity-full-jsonl",
+  "files": [
+    "transcript.jsonl"
+  ],
+  "subagents": [],
+  "project_scope": "kander",
+  "phase": "v2",
+  "role": "worker",
+  "title": "Execute Kanban Task 20261218",
+  "summary": "使用 antigravity 进行的 Kander 开发会话，阶段：v2，角色：worker。",
+  "tags": [
+    "antigravity",
+    "worktree"
+  ],
+  "stats": {
+    "turns": 1,
+    "tool_calls": 163,
+    "bytes": 1100130
+  },
+  "redaction": {
+    "policy_version": 1,
+    "redacted_at": "2026-12-22T22:23:56+08:00",
+    "counts": {
+      "secrets": 0,
+      "pii": 2,
+      "paths": 256,
+      "hosts": 2,
+      "private_projects": 38,
+      "omitted_blocks": 1
+    }
+  }
+}

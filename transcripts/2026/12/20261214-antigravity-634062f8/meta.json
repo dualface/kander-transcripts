@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "id": "20261214-antigravity-634062f8",
+  "agent": "antigravity",
+  "agent_version": null,
+  "models": [
+    "gemini-4-neon-high"
+  ],
+  "started_at": "2026-12-14T17:02:10+08:00",
+  "ended_at": "2026-12-14T17:56:12+08:00",
+  "source_format": "antigravity-full-jsonl",
+  "files": [
+    "transcript.jsonl"
+  ],
+  "subagents": [],
+  "project_scope": "kander",
+  "phase": "v2",
+  "role": "worker",
+  "title": "Kanban Task 20261214 Legacy Agent Config Migration V2",
+  "summary": "使用 antigravity 进行的 Kander 开发会话，阶段：v2，角色：worker。",
+  "tags": [
+    "antigravity",
+    "worktree"
+  ],
+  "stats": {
+    "turns": 1,
+    "tool_calls": 231,
+    "bytes": 1438349
+  },
+  "redaction": {
+    "policy_version": 1,
+    "redacted_at": "2026-12-22T22:23:56+08:00",
+    "counts": {
+      "secrets": 0,
+      "pii": 0,
+      "paths": 344,
+      "hosts": 3,
+      "private_projects": 5,
+      "omitted_blocks": 1
+    }
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "id": "20261211-antigravity-6ca76ee2",
+  "agent": "antigravity",
+  "agent_version": null,
+  "models": [
+    "gemini-4-neon-high",
+    "gemini-4-neon-xhigh"
+  ],
+  "started_at": "2026-12-11T00:31:43+08:00",
+  "ended_at": "2026-12-18T02:04:12+08:00",
+  "source_format": "antigravity-full-jsonl",
+  "files": [
+    "transcript.jsonl"
+  ],
+  "subagents": [
+    {
+      "id": "sub-112a5843",
+      "file": "subagents/sub-112a5843.jsonl",
+      "role": "research",
+      "models": [
+        "gemini-4-neon-xhigh"
+      ]
+    },
+    {
+      "id": "sub-a645a60e",
+      "file": "subagents/sub-a645a60e.jsonl",
+      "role": "research",
+      "models": [
+        "gemini-4-neon-xhigh"
+      ]
+    },
+    {
+      "id": "sub-1b053b2d",
+      "file": "subagents/sub-1b053b2d.jsonl",
+      "role": "research",
+      "models": [
+        "gemini-4-neon-xhigh"
+      ]
+    },
+    {
+      "id": "sub-cbecfb80",
+      "file": "subagents/sub-cbecfb80.jsonl",
+      "role": "research",
+      "models": [
+        "gemini-4-neon-xhigh"
+      ]
+    },
+    {
+      "id": "sub-c7f97699",
+      "file": "subagents/sub-c7f97699.jsonl",
+      "role": "research",
+      "models": [
+        "gemini-4-neon-xhigh"
+      ]
+    },
+    {
+      "id": "sub-3cf252c3",
+      "file": "subagents/sub-3cf252c3.jsonl",
+      "role": "research",
+      "models": [
+        "gemini-4-neon-high"
+      ]
+    },
+    {
+      "id": "sub-4d2b0f82",
+      "file": "subagents/sub-4d2b0f82.jsonl",
+      "role": "research",
+      "models": [
+        "gemini-4-neon-high"
+      ]
+    }
+  ],
+  "project_scope": "kander",
+  "phase": null,
+  "role": null,
+  "title": "插件架构",
+  "summary": "使用 antigravity 进行的 Kander 开发会话。",
+  "tags": [
+    "antigravity"
+  ],
+  "stats": {
+    "turns": 24,
+    "tool_calls": 513,
+    "bytes": 3923648
+  },
+  "redaction": {
+    "policy_version": 1,
+    "redacted_at": "2026-12-22T22:23:56+08:00",
+    "counts": {
+      "secrets": 0,
+      "pii": 19,
+      "paths": 7406,
+      "hosts": 26,
+      "private_projects": 642,
+      "omitted_blocks": 35
+    }
+  }
+}
