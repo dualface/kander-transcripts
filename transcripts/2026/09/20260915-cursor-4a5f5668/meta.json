@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "id": "20260915-cursor-4a5f5668",
+  "agent": "cursor",
+  "agent_version": null,
+  "models": [],
+  "started_at": "2026-09-15T01:37:29+08:00",
+  "ended_at": null,
+  "source_format": "cursor-jsonl",
+  "files": [
+    "transcript.jsonl"
+  ],
+  "subagents": [],
+  "project_scope": "kander",
+  "phase": null,
+  "role": "reviewer",
+  "title": "Tuesday, Sep 15, 2026, 1:35 AM (UTC+8) Repository: /works/kander (Go). T...",
+  "summary": "使用 cursor 进行的 Kander 开发会话，角色：reviewer。",
+  "tags": [
+    "cursor",
+    "review"
+  ],
+  "stats": {
+    "turns": 1,
+    "tool_calls": 75,
+    "bytes": 35693
+  },
+  "redaction": {
+    "policy_version": 1,
+    "redacted_at": "2026-12-22T21:44:15+08:00",
+    "counts": {
+      "secrets": 0,
+      "pii": 0,
+      "paths": 108,
+      "hosts": 0,
+      "private_projects": 0,
+      "omitted_blocks": 0
+    }
+  }
+}

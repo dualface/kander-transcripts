@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "id": "20260904-cursor-1346d3eb",
+  "agent": "cursor",
+  "agent_version": null,
+  "models": [],
+  "started_at": "2026-09-04T15:08:29+08:00",
+  "ended_at": null,
+  "source_format": "cursor-jsonl",
+  "files": [
+    "transcript.jsonl"
+  ],
+  "subagents": [],
+  "project_scope": "kander",
+  "phase": null,
+  "role": null,
+  "title": "Friday, Sep 4, 2026, 11:58 AM (UTC+8) 执行 Kanban 任务 20260904-kander-notif...",
+  "summary": "使用 cursor 进行的 Kander 开发会话。",
+  "tags": [
+    "cursor"
+  ],
+  "stats": {
+    "turns": 6,
+    "tool_calls": 259,
+    "bytes": 183234
+  },
+  "redaction": {
+    "policy_version": 1,
+    "redacted_at": "2026-12-22T21:44:15+08:00",
+    "counts": {
+      "secrets": 0,
+      "pii": 0,
+      "paths": 276,
+      "hosts": 0,
+      "private_projects": 0,
+      "omitted_blocks": 0
+    }
+  }
+}

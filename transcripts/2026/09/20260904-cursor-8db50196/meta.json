@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "id": "20260904-cursor-8db50196",
+  "agent": "cursor",
+  "agent_version": null,
+  "models": [],
+  "started_at": "2026-09-04T15:27:02+08:00",
+  "ended_at": null,
+  "source_format": "cursor-jsonl",
+  "files": [
+    "transcript.jsonl"
+  ],
+  "subagents": [],
+  "project_scope": "kander",
+  "phase": null,
+  "role": null,
+  "title": "Friday, Sep 4, 2026, 2:12 AM (UTC+8) 制定一个计划, 将 ~/works/onevoke/ 迁移到本仓库,...",
+  "summary": "使用 cursor 进行的 Kander 开发会话。",
+  "tags": [
+    "cursor"
+  ],
+  "stats": {
+    "turns": 226,
+    "tool_calls": 821,
+    "bytes": 557046
+  },
+  "redaction": {
+    "policy_version": 1,
+    "redacted_at": "2026-12-22T21:44:15+08:00",
+    "counts": {
+      "secrets": 0,
+      "pii": 0,
+      "paths": 1034,
+      "hosts": 0,
+      "private_projects": 5,
+      "omitted_blocks": 0
+    }
+  }
+}

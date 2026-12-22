@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "id": "20261122-claude-code-615b096e",
+  "agent": "claude-code",
+  "agent_version": "2.1.323",
+  "models": [
+    "claude-sonnet-5-5"
+  ],
+  "started_at": "2026-11-22T17:14:26+08:00",
+  "ended_at": "2026-11-22T20:05:00+08:00",
+  "source_format": "claude-code-jsonl",
+  "files": [
+    "transcript.jsonl"
+  ],
+  "subagents": [],
+  "project_scope": "kander",
+  "phase": null,
+  "role": "reviewer",
+  "title": "Execute Kanban task 20261122-review-recheck-full-window-task; full instr...",
+  "summary": "使用 claude-code 进行的 Kander 开发会话，角色：reviewer。",
+  "tags": [
+    "claude-code",
+    "review"
+  ],
+  "stats": {
+    "turns": 12,
+    "tool_calls": 126,
+    "bytes": 3700754
+  },
+  "redaction": {
+    "policy_version": 1,
+    "redacted_at": "2026-12-22T22:00:29+08:00",
+    "counts": {
+      "secrets": 0,
+      "pii": 7,
+      "paths": 1518,
+      "hosts": 0,
+      "private_projects": 76,
+      "omitted_blocks": 9
+    }
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "id": "20260918-pi-af78ce56",
+  "agent": "pi",
+  "agent_version": null,
+  "models": [
+    "swe-2"
+  ],
+  "started_at": "2026-09-18T21:27:56+08:00",
+  "ended_at": "2026-09-18T21:56:51+08:00",
+  "source_format": "pi-jsonl",
+  "files": [
+    "transcript.jsonl"
+  ],
+  "subagents": [],
+  "project_scope": "kander",
+  "phase": null,
+  "role": null,
+  "title": "Execute Kanban task 20260918-doctor-version-guard-task; full instruction...",
+  "summary": "使用 pi 进行的 Kander 开发会话。",
+  "tags": [
+    "pi"
+  ],
+  "stats": {
+    "turns": 1,
+    "tool_calls": 97,
+    "bytes": 701497
+  },
+  "redaction": {
+    "policy_version": 1,
+    "redacted_at": "2026-12-22T21:44:15+08:00",
+    "counts": {
+      "secrets": 0,
+      "pii": 0,
+      "paths": 145,
+      "hosts": 0,
+      "private_projects": 0,
+      "omitted_blocks": 0
+    }
+  }
+}

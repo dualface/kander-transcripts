@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "id": "20260906-cursor-0c55d9c4",
+  "agent": "cursor",
+  "agent_version": null,
+  "models": [],
+  "started_at": "2026-09-06T02:00:41+08:00",
+  "ended_at": null,
+  "source_format": "cursor-jsonl",
+  "files": [
+    "transcript.jsonl"
+  ],
+  "subagents": [],
+  "project_scope": "kander",
+  "phase": null,
+  "role": null,
+  "title": "Sunday, Sep 6, 2026, 1:50 AM (UTC+8) 允许 move 命令将 todo 中的卡移到 backlog",
+  "summary": "使用 cursor 进行的 Kander 开发会话。",
+  "tags": [
+    "cursor"
+  ],
+  "stats": {
+    "turns": 2,
+    "tool_calls": 35,
+    "bytes": 9435
+  },
+  "redaction": {
+    "policy_version": 1,
+    "redacted_at": "2026-12-22T21:44:15+08:00",
+    "counts": {
+      "secrets": 0,
+      "pii": 0,
+      "paths": 31,
+      "hosts": 0,
+      "private_projects": 0,
+      "omitted_blocks": 0
+    }
+  }
+}

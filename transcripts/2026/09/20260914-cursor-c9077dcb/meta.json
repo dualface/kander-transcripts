@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "id": "20260914-cursor-c9077dcb",
+  "agent": "cursor",
+  "agent_version": null,
+  "models": [],
+  "started_at": "2026-09-14T19:07:43+08:00",
+  "ended_at": null,
+  "source_format": "cursor-jsonl",
+  "files": [
+    "transcript.jsonl"
+  ],
+  "subagents": [],
+  "project_scope": "kander",
+  "phase": null,
+  "role": "reviewer",
+  "title": "Monday, Sep 14, 2026, 5:46 PM (UTC+8) 执行 Kanban 任务 20260914-two-role-rev...",
+  "summary": "使用 cursor 进行的 Kander 开发会话，角色：reviewer。",
+  "tags": [
+    "cursor",
+    "review"
+  ],
+  "stats": {
+    "turns": 10,
+    "tool_calls": 119,
+    "bytes": 108058
+  },
+  "redaction": {
+    "policy_version": 1,
+    "redacted_at": "2026-12-22T21:44:15+08:00",
+    "counts": {
+      "secrets": 0,
+      "pii": 0,
+      "paths": 127,
+      "hosts": 0,
+      "private_projects": 0,
+      "omitted_blocks": 0
+    }
+  }
+}

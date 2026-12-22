@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "id": "20261125-claude-code-b1860948",
+  "agent": "claude-code",
+  "agent_version": "2.1.326",
+  "models": [
+    "claude-opus-5-5"
+  ],
+  "started_at": "2026-11-25T17:45:38+08:00",
+  "ended_at": "2026-11-25T19:59:46+08:00",
+  "source_format": "claude-code-jsonl",
+  "files": [
+    "transcript.jsonl"
+  ],
+  "subagents": [
+    {
+      "id": "sub-9f79ac37",
+      "file": "subagents/sub-9f79ac37.jsonl",
+      "role": null,
+      "models": [
+        "claude-opus-5-5"
+      ]
+    }
+  ],
+  "project_scope": "kander",
+  "phase": null,
+  "role": null,
+  "title": "The command below was run directly in Claude Code, not sent to you as a...",
+  "summary": "使用 claude-code 进行的 Kander 开发会话。",
+  "tags": [
+    "claude-code"
+  ],
+  "stats": {
+    "turns": 14,
+    "tool_calls": 51,
+    "bytes": 1966483
+  },
+  "redaction": {
+    "policy_version": 1,
+    "redacted_at": "2026-12-22T22:00:29+08:00",
+    "counts": {
+      "secrets": 0,
+      "pii": 5,
+      "paths": 1018,
+      "hosts": 52,
+      "private_projects": 120,
+      "omitted_blocks": 6
+    }
+  }
+}

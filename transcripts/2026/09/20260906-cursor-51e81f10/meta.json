@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "id": "20260906-cursor-51e81f10",
+  "agent": "cursor",
+  "agent_version": null,
+  "models": [],
+  "started_at": "2026-09-06T23:45:54+08:00",
+  "ended_at": null,
+  "source_format": "cursor-jsonl",
+  "files": [
+    "transcript.jsonl"
+  ],
+  "subagents": [],
+  "project_scope": "kander",
+  "phase": null,
+  "role": null,
+  "title": "Sunday, Sep 6, 2026, 11:28 PM (UTC+8) Execute Kanban task 20260906-check...",
+  "summary": "使用 cursor 进行的 Kander 开发会话。",
+  "tags": [
+    "cursor",
+    "release"
+  ],
+  "stats": {
+    "turns": 1,
+    "tool_calls": 99,
+    "bytes": 51320
+  },
+  "redaction": {
+    "policy_version": 1,
+    "redacted_at": "2026-12-22T21:44:15+08:00",
+    "counts": {
+      "secrets": 0,
+      "pii": 0,
+      "paths": 117,
+      "hosts": 0,
+      "private_projects": 0,
+      "omitted_blocks": 0
+    }
+  }
+}

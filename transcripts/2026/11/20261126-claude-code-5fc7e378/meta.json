@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "id": "20261126-claude-code-5fc7e378",
+  "agent": "claude-code",
+  "agent_version": "2.1.326",
+  "models": [
+    "claude-opus-5-5"
+  ],
+  "started_at": "2026-11-26T11:21:48+08:00",
+  "ended_at": "2026-11-26T12:42:19+08:00",
+  "source_format": "claude-code-jsonl",
+  "files": [
+    "transcript.jsonl"
+  ],
+  "subagents": [
+    {
+      "id": "sub-5cd5117d",
+      "file": "subagents/sub-5cd5117d.jsonl",
+      "role": null,
+      "models": [
+        "claude-opus-5-5"
+      ]
+    }
+  ],
+  "project_scope": "kander",
+  "phase": null,
+  "role": null,
+  "title": "研究怎么发布单独的 kander-2.0-beta 供测试用户下载？不要影响 1.x 稳定版",
+  "summary": "使用 claude-code 进行的 Kander 开发会话。",
+  "tags": [
+    "claude-code"
+  ],
+  "stats": {
+    "turns": 4,
+    "tool_calls": 49,
+    "bytes": 1817881
+  },
+  "redaction": {
+    "policy_version": 1,
+    "redacted_at": "2026-12-22T22:00:29+08:00",
+    "counts": {
+      "secrets": 0,
+      "pii": 4,
+      "paths": 723,
+      "hosts": 2,
+      "private_projects": 79,
+      "omitted_blocks": 3
+    }
+  }
+}
