@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 import argparse
+from concurrent.futures import ProcessPoolExecutor
 import hashlib
 import ipaddress
 import json
@@ -107,6 +108,43 @@ SAFE_SECRET_VALUES = {
 }
 
 
+RE_MAP_TOKEN = re.compile(r"__OVMAP_(HOST|PP|LAN|OH):([0-9a-f]+)__")
+
+
+class PlaceholderMap:
+    @staticmethod
+    def _enc(raw):
+        return raw.encode("utf-8").hex()
+
+    def get_host(self, raw):
+        return f"__OVMAP_HOST:{self._enc(raw.lower())}__"
+
+    def get_private_project(self, raw):
+        return f"__OVMAP_PP:{self._enc(raw.lower())}__"
+
+    def get_lan_ip(self, ip):
+        return f"__OVMAP_LAN:{self._enc(ip)}__"
+
+    def get_other_hash(self, h):
+        return f"__OVMAP_OH:{self._enc(h.lower())}__"
+
+
+def resolve_placeholders(text, rmap):
+    if "__OVMAP_" not in text:
+        return text
+    def _rep(m):
+        kind = m.group(1)
+        key = bytes.fromhex(m.group(2)).decode("utf-8")
+        if kind == "HOST":
+            return rmap.get_host(key)
+        if kind == "PP":
+            return rmap.get_private_project(key)
+        if kind == "LAN":
+            return rmap.get_lan_ip(key)
+        return rmap.get_other_hash(key)
+    return RE_MAP_TOKEN.sub(_rep, text)
+
+
 def idx_to_letters(n):
     out = []
     while True:
@@ -196,17 +234,29 @@ class Redactor:
         self.other_hashes = sorted([h for h in cfg.get("other_worktree_hashes", []) if h], key=len, reverse=True)
         self.extra_secrets = sorted([s for s in cfg.get("extra_secret_literals", []) if s], key=len, reverse=True)
 
-        self.home_patterns = []
+        home_lits = []
+        cc_home_lits = []
         for hd in sorted(cfg.get("home_dirs", []), key=len, reverse=True):
             if not hd:
                 continue
-            self.home_patterns.append((hd, "<HOME>"))
+            home_lits.append(hd)
             if "\\" in hd:
-                self.home_patterns.append((hd.replace("\\", "\\\\"), "<HOME>"))
-                self.home_patterns.append((hd.replace("\\", "/"), "<HOME>"))
+                home_lits.append(hd.replace("\\", "\\\\"))
+                home_lits.append(hd.replace("\\", "/"))
             if hd.startswith("/"):
-                cc_enc = hd.replace("/", "-")
-                self.home_patterns.append((cc_enc, "-HOME"))
+                cc_home_lits.append(hd.replace("/", "-"))
+        home_lits = sorted(set(home_lits), key=len, reverse=True)
+        cc_home_lits = sorted(set(cc_home_lits), key=len, reverse=True)
+        self.home_dir_re = (
+            re.compile("|".join(re.escape(x) for x in home_lits), re.IGNORECASE)
+            if home_lits
+            else None
+        )
+        self.cc_home_dir_re = (
+            re.compile("|".join(re.escape(x) for x in cc_home_lits), re.IGNORECASE)
+            if cc_home_lits
+            else None
+        )
 
         self.private_projects = sorted(
             [p for p in cfg.get("private_projects", []) if p],
@@ -284,10 +334,10 @@ class Redactor:
         return block
 
     def redact_text(self, text):
-        if not text:
+        if not text or len(text) < 3:
             return text
 
-        if "<openviking-context" in text or "<user-profile" in text or "<available-memories" in text:
+        if "<" in text and ("<openviking-context" in text or "<user-profile" in text or "<available-memories" in text):
             text, n = RE_OV_SESSION_START.subn("[OMITTED:SESSION_INJECTED_PRIVATE_CONTEXT]", text)
             self.counts["omitted_blocks"] += n
             text, n = RE_OV_PROFILE_OR_MEMS.subn("[OMITTED:SESSION_INJECTED_PRIVATE_CONTEXT]", text)
@@ -311,44 +361,49 @@ class Redactor:
                 text = text.replace(lit, "[REDACTED:SECRET]")
                 self.counts["secrets"] += c
 
-        text, n = RE_JWT.subn("[REDACTED:TOKEN]", text)
-        self.counts["secrets"] += n
+        if "eyJ" in text:
+            text, n = RE_JWT.subn("[REDACTED:TOKEN]", text)
+            self.counts["secrets"] += n
 
-        text, n = RE_TOKEN_PREFIXES.subn("[REDACTED:SECRET]", text)
-        self.counts["secrets"] += n
+        if len(text) >= 16 and ("-" in text or "_" in text or "AIza" in text or "AKIA" in text or "ASIA" in text or "ya29." in text):
+            text, n = RE_TOKEN_PREFIXES.subn("[REDACTED:SECRET]", text)
+            self.counts["secrets"] += n
 
-        text, n = RE_URL_CREDS.subn(r"\1://[REDACTED:USER]:[REDACTED:PASSWORD]@", text)
-        self.counts["secrets"] += n
+        if "://" in text and "@" in text:
+            text, n = RE_URL_CREDS.subn(r"\1://[REDACTED:USER]:[REDACTED:PASSWORD]@", text)
+            self.counts["secrets"] += n
 
-        text, n = RE_AUTH_HEADER.subn(r"\1\2[REDACTED:AUTH_HEADER]", text)
-        self.counts["secrets"] += n
+        low_check = None
+        if "auth" in text or "Auth" in text or "AUTH" in text or "bearer" in text or "Bearer" in text or "BEARER" in text:
+            text, n = RE_AUTH_HEADER.subn(r"\1\2[REDACTED:AUTH_HEADER]", text)
+            self.counts["secrets"] += n
+            text, n = RE_BEARER.subn(r"\1[REDACTED:TOKEN]", text)
+            self.counts["secrets"] += n
 
-        text, n = RE_BEARER.subn(r"\1[REDACTED:TOKEN]", text)
-        self.counts["secrets"] += n
-
-        def _rep_cookie(m):
-            val = m.group(3)
-            if "=" in val and not val.strip().startswith(("[REDACTED", "string", "Option")):
-                self.counts["secrets"] += 1
-                return f"{m.group(1)}{m.group(2)}[REDACTED:COOKIE]"
-            return m.group(0)
-        if "cookie" in text.lower():
+        if "ookie" in text or "OOKIE" in text:
+            def _rep_cookie(m):
+                val = m.group(3)
+                if "=" in val and not val.strip().startswith(("[REDACTED", "string", "Option")):
+                    self.counts["secrets"] += 1
+                    return f"{m.group(1)}{m.group(2)}[REDACTED:COOKIE]"
+                return m.group(0)
             text = RE_COOKIE_HEADER.sub(_rep_cookie, text)
 
-        def _rep_env_secret(m):
-            val = m.group(4)
-            low = val.lower()
-            if low in SAFE_SECRET_VALUES or low.startswith(("redacted", "example", "dummy", "mock", "test_", "fake_")):
-                return m.group(0)
-            self.counts["secrets"] += 1
-            return f"{m.group(1)}{m.group(2)}{m.group(3)}[REDACTED:SECRET]{m.group(3)}"
-        text = RE_ENV_SECRET.sub(_rep_env_secret, text)
+        if len(text) >= 16 and ("=" in text or ":" in text):
+            def _rep_env_secret(m):
+                val = m.group(4)
+                low = val.lower()
+                if low in SAFE_SECRET_VALUES or low.startswith(("redacted", "example", "dummy", "mock", "test_", "fake_")):
+                    return m.group(0)
+                self.counts["secrets"] += 1
+                return f"{m.group(1)}{m.group(2)}{m.group(3)}[REDACTED:SECRET]{m.group(3)}"
+            text = RE_ENV_SECRET.sub(_rep_env_secret, text)
 
-        if self.private_domain_re is not None:
+        if self.private_domain_re is not None and "." in text:
             text, n = self.private_domain_re.subn("[REDACTED:PRIVATE_DOMAIN]", text)
             self.counts["secrets"] += n
 
-        if "@" in text:
+        if "@" in text and "." in text:
             def _rep_email(m):
                 em = m.group(0)
                 if em.lower() in self.email_allow:
@@ -360,58 +415,62 @@ class Redactor:
                 return "[REDACTED:EMAIL]"
             text = RE_EMAIL.sub(_rep_email, text)
 
-        def _rep_ip(m):
-            ip_s = m.group(1)
-            if ip_s in self.ip_allow:
-                return ip_s
-            try:
-                ip = ipaddress.IPv4Address(ip_s)
-            except ValueError:
-                return ip_s
-            if ip.is_loopback or ip.is_unspecified:
-                return ip_s
-            if ip.is_private or (ipaddress.IPv4Address("100.64.0.0") <= ip <= ipaddress.IPv4Address("100.127.255.255")):
-                self.counts["hosts"] += 1
-                return self.rmap.get_lan_ip(ip_s)
-            start = m.start()
-            prefix = text[max(0, start - 16):start].lower()
-            if re.search(r"(?:version|ver|v|release|go|node|python|rust|chrome|safari|webkit|mozilla|darwin|linux)\s*[:=/]?\s*$", prefix):
-                return ip_s
-            self.counts["pii"] += 1
-            return "[REDACTED:IP]"
-        text = RE_IPV4.sub(_rep_ip, text)
+        if "." in text and any(ch.isdigit() for ch in text):
+            def _rep_ip(m):
+                ip_s = m.group(1)
+                if ip_s in self.ip_allow:
+                    return ip_s
+                try:
+                    ip = ipaddress.IPv4Address(ip_s)
+                except ValueError:
+                    return ip_s
+                if ip.is_loopback or ip.is_unspecified:
+                    return ip_s
+                if ip.is_private or (ipaddress.IPv4Address("100.64.0.0") <= ip <= ipaddress.IPv4Address("100.127.255.255")):
+                    self.counts["hosts"] += 1
+                    return self.rmap.get_lan_ip(ip_s)
+                start = m.start()
+                prefix = text[max(0, start - 16):start].lower()
+                if re.search(r"(?:version|ver|v|release|go|node|python|rust|chrome|safari|webkit|mozilla|darwin|linux)\s*[:=/]?\s*$", prefix):
+                    return ip_s
+                self.counts["pii"] += 1
+                return "[REDACTED:IP]"
+            text = RE_IPV4.sub(_rep_ip, text)
 
-        for pat, rep in self.home_patterns:
-            if pat in text:
-                c = text.count(pat)
-                text = text.replace(pat, rep)
-                self.counts["paths"] += c
+        if self.home_dir_re is not None and ("/" in text or "\\" in text):
+            text, n = self.home_dir_re.subn("<HOME>", text)
+            self.counts["paths"] += n
 
-        for h in self.kander_hashes:
-            if h in text:
-                c = text.count(h)
-                text = text.replace(h, "<KANDER_PROJECT_HASH>")
-                self.counts["paths"] += c
+        if self.cc_home_dir_re is not None and "-" in text:
+            text, n = self.cc_home_dir_re.subn("-HOME", text)
+            self.counts["paths"] += n
 
-        if self.other_hash_re is not None:
-            def _rep_oh(m):
-                self.counts["private_projects"] += 1
-                return self.rmap.get_other_hash(m.group(0))
-            text = self.other_hash_re.sub(_rep_oh, text)
+        if len(text) >= 32:
+            for h in self.kander_hashes:
+                if h in text:
+                    c = text.count(h)
+                    text = text.replace(h, "<KANDER_PROJECT_HASH>")
+                    self.counts["paths"] += c
 
-        if self.private_project_re is not None:
+            if self.other_hash_re is not None:
+                def _rep_oh(m):
+                    self.counts["private_projects"] += 1
+                    return self.rmap.get_other_hash(m.group(0))
+                text = self.other_hash_re.sub(_rep_oh, text)
+
+        if self.private_project_re is not None and len(text) >= 4:
             def _rep_pp(m):
                 self.counts["private_projects"] += 1
                 return self.rmap.get_private_project(m.group(0))
             text = self.private_project_re.sub(_rep_pp, text)
 
-        if self.host_re is not None:
+        if self.host_re is not None and len(text) >= 4:
             def _rep_host(m):
                 self.counts["hosts"] += 1
                 return self.rmap.get_host(m.group(0))
             text = self.host_re.sub(_rep_host, text)
 
-        if self.username_re is not None:
+        if self.username_re is not None and len(text) >= 3:
             text, n = self.username_re.subn("DEV_USER", text)
             self.counts["paths"] += n
 
@@ -1069,6 +1128,48 @@ def source_fingerprint(item):
     return {"size": st.st_size, "mtime": int(st.st_mtime), "subs": sub_fp}
 
 
+_WORKER_REDACTOR = None
+
+
+def _init_worker(cfg):
+    global _WORKER_REDACTOR
+    _WORKER_REDACTOR = Redactor(cfg, PlaceholderMap())
+
+
+def _worker_process_item(item):
+    redactor = _WORKER_REDACTOR
+    redactor.reset_counts()
+    main_path = pathlib.Path(item["main_file"])
+    res = process_jsonl_file(main_path, item["agent"], redactor)
+    if res is None:
+        return {"item": item, "noise": True}
+
+    sub_specs = item.get("sub_specs") or [{"path": sf, "id": pathlib.Path(sf).stem, "role": None} for sf in item["sub_files"]]
+    subs_out = []
+    for spec in sub_specs:
+        sf = pathlib.Path(spec["path"])
+        sub_res = process_jsonl_file(sf, item["agent"], redactor)
+        if sub_res is None:
+            continue
+        subs_out.append({
+            "id": spec["id"],
+            "role": spec.get("role"),
+            "lines": sub_res["lines"],
+            "models": sub_res["models"],
+        })
+
+    return {
+        "item": item,
+        "noise": False,
+        "main_mtime": main_path.stat().st_mtime,
+        "res": res,
+        "subs": subs_out,
+        "redacted_hint": redactor.redact_text(item["dir_hint"]),
+        "preset_title": redactor.redact_text(item.get("preset_title") or ""),
+        "counts": dict(redactor.counts),
+    }
+
+
 def main():
     parser = argparse.ArgumentParser(description="Ingest and redact kander agent transcripts.")
     parser.add_argument("--config", default="redaction.local.json")
@@ -1076,6 +1177,7 @@ def main():
     parser.add_argument("--agent", default="all", choices=["all", "claude-code", "codex", "antigravity", "pi", "cursor"])
     parser.add_argument("--limit", type=int, default=0)
     parser.add_argument("--since", default="")
+    parser.add_argument("--workers", type=int, default=min(16, os.cpu_count() or 4))
     parser.add_argument("--force", action="store_true")
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--rebuild-index-only", action="store_true")
@@ -1132,16 +1234,10 @@ def main():
         print("Breakdown:", by_ag)
         return
 
-    redactor = Redactor(cfg, rmap)
-    processed = 0
+    todo = []
     skipped_unchanged = 0
     skipped_noise = 0
-    total_written_bytes = 0
-    now_iso = datetime.now(tz=TZ_SHANGHAI).isoformat(timespec="seconds")
-
     for item in discovered:
-        if args.limit and processed >= args.limit:
-            break
         state_key = f"{item['agent']}:{item['source_id']}"
         fp = source_fingerprint(item)
         prev = state.get(state_key)
@@ -1153,19 +1249,36 @@ def main():
             if dest_check.is_file():
                 skipped_unchanged += 1
                 continue
+        work_item = dict(item)
+        work_item["main_file"] = str(item["main_file"])
+        work_item["sub_files"] = [str(p) for p in item["sub_files"]]
+        if item.get("sub_specs"):
+            work_item["sub_specs"] = [{**s, "path": str(s["path"])} for s in item["sub_specs"]]
+        work_item["_fp"] = fp
+        work_item["_state_key"] = state_key
+        todo.append(work_item)
 
-        redactor.reset_counts()
-        res = process_jsonl_file(item["main_file"], item["agent"], redactor)
-        if res is None:
+    processed = 0
+    total_written_bytes = 0
+    now_iso = datetime.now(tz=TZ_SHANGHAI).isoformat(timespec="seconds")
+    workers = max(1, min(args.workers, len(todo) or 1))
+
+    def handle_result(out):
+        nonlocal processed, skipped_noise, total_written_bytes
+        item = out["item"]
+        state_key = item["_state_key"]
+        fp = item["_fp"]
+        if out["noise"]:
             skipped_noise += 1
             state[state_key] = {"fp": fp, "noise": True}
-            continue
+            return
 
-        started_at = to_shanghai_iso(res["first_ts"], item["main_file"].stat().st_mtime)
-        ended_at = to_shanghai_iso(res["last_ts"], item["main_file"].stat().st_mtime) if res["last_ts"] else None
+        res = out["res"]
+        started_at = to_shanghai_iso(res["first_ts"], out["main_mtime"])
+        ended_at = to_shanghai_iso(res["last_ts"], out["main_mtime"]) if res["last_ts"] else None
         date_str = started_at[:10]
         if args.since and date_str < args.since:
-            continue
+            return
 
         yyyy, mm, dd = date_str.split("-")
         short_id = rmap.get_short_id(item["agent"], item["source_id"])
@@ -1174,36 +1287,34 @@ def main():
         dest_dir = repo_root / rel_dir
         dest_dir.mkdir(parents=True, exist_ok=True)
 
-        files, main_bytes = write_jsonl_parts(dest_dir, "transcript", res["lines"], max_part_bytes)
+        resolved_lines = [resolve_placeholders(ln, rmap) for ln in res["lines"]]
+        files, main_bytes = write_jsonl_parts(dest_dir, "transcript", resolved_lines, max_part_bytes)
         total_written_bytes += main_bytes
 
         subagents_meta = []
-        sub_specs = item.get("sub_specs") or [{"path": sf, "id": sf.stem, "role": None} for sf in item["sub_files"]]
-        if sub_specs:
+        if out["subs"]:
             sub_out_dir = dest_dir / "subagents"
             if sub_out_dir.exists():
                 shutil.rmtree(sub_out_dir)
-            for spec in sub_specs:
-                sf = spec["path"]
-                sub_res = process_jsonl_file(sf, item["agent"], redactor)
-                if sub_res is None:
-                    continue
-                sub_out_dir.mkdir(parents=True, exist_ok=True)
-                sub_short = "sub-" + rmap.get_short_id(item["agent"] + ":sub", f"{item['source_id']}:{spec['id']}")
-                sub_parts, sub_bytes = write_jsonl_parts(sub_out_dir, sub_short, sub_res["lines"], max_part_bytes)
+            sub_out_dir.mkdir(parents=True, exist_ok=True)
+            for sub in out["subs"]:
+                sub_short = "sub-" + rmap.get_short_id(item["agent"] + ":sub", f"{item['source_id']}:{sub['id']}")
+                sub_lines = [resolve_placeholders(ln, rmap) for ln in sub["lines"]]
+                sub_parts, sub_bytes = write_jsonl_parts(sub_out_dir, sub_short, sub_lines, max_part_bytes)
                 total_written_bytes += sub_bytes
                 for sp in sub_parts:
                     subagents_meta.append({
                         "id": sub_short,
                         "file": f"subagents/{sp}",
-                        "role": spec.get("role"),
-                        "models": sub_res["models"],
+                        "role": sub.get("role"),
+                        "models": sub["models"],
                     })
 
-        redacted_hint = redactor.redact_text(item["dir_hint"])
-        preset_title = redactor.redact_text(item.get("preset_title") or "")
-        tags, phase, role = infer_tags_and_phase(redacted_hint + " " + preset_title + " " + res["first_prompt"][:200], item["agent"])
-        title, summary = make_title_and_summary(item["agent"], preset_title or res["first_prompt"], role, phase)
+        redacted_hint = resolve_placeholders(out["redacted_hint"], rmap)
+        preset_title = resolve_placeholders(out["preset_title"], rmap)
+        first_prompt = resolve_placeholders(res["first_prompt"], rmap)
+        tags, phase, role = infer_tags_and_phase(redacted_hint + " " + preset_title + " " + first_prompt[:200], item["agent"])
+        title, summary = make_title_and_summary(item["agent"], preset_title or first_prompt, role, phase)
 
         meta = {
             "schema_version": 1,
@@ -1230,7 +1341,7 @@ def main():
             "redaction": {
                 "policy_version": 1,
                 "redacted_at": now_iso,
-                "counts": dict(redactor.counts),
+                "counts": out["counts"],
             },
         }
         (dest_dir / "meta.json").write_text(
@@ -1240,7 +1351,18 @@ def main():
         state[state_key] = {"fp": fp, "noise": False, "rel_dir": rel_dir.as_posix()}
         processed += 1
         if processed % 25 == 0:
-            print(f"  progress: processed={processed} skipped_unchanged={skipped_unchanged} skipped_noise={skipped_noise}")
+            print(f"  progress: processed={processed} skipped_unchanged={skipped_unchanged} skipped_noise={skipped_noise}", flush=True)
+
+    if workers == 1 or args.limit:
+        _init_worker(cfg)
+        for wi in todo:
+            if args.limit and processed >= args.limit:
+                break
+            handle_result(_worker_process_item(wi))
+    else:
+        with ProcessPoolExecutor(max_workers=workers, initializer=_init_worker, initargs=(cfg,)) as ex:
+            for out in ex.map(_worker_process_item, todo, chunksize=4):
+                handle_result(out)
 
     rmap.save()
     state_path.write_text(json.dumps(state, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8")

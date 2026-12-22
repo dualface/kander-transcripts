@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 import argparse
+from concurrent.futures import ProcessPoolExecutor
 import json
+import os
 import pathlib
 import re
 import sys
@@ -36,6 +38,7 @@ SECRET_PATTERNS = [
     ("ACCOUNT_UUID_FIELD", re.compile(r"\"(?:accountUuid|organizationUuid|creator_account_id|creator_user_id)\"\s*:\s*\"(?!\[REDACTED:ACCOUNT_ID\])[^\"]+\"")),
     ("RAW_BASE64_MEDIA", re.compile(r"data:(?:image|audio|video)/[a-zA-Z0-9.+-]+;base64,[A-Za-z0-9+/=]{200,}")),
     ("OV_PRIVATE_INJECTION", re.compile(r"<(?:user-profile|available-memories)\b", re.IGNORECASE)),
+    ("UNRESOLVED_MAP_TOKEN", re.compile(r"__OVMAP_(?:HOST|PP|LAN|OH):")),
 ]
 
 
@@ -89,10 +92,74 @@ def scan_text_file(path, rel, blacklist_rules, errors, max_hits_per_file=5):
                         return
 
 
+_V_BLACKLIST = None
+_V_REPO_ROOT = None
+
+
+def _init_verify_worker(cfg_path_str, repo_root_str):
+    global _V_BLACKLIST, _V_REPO_ROOT
+    _V_REPO_ROOT = pathlib.Path(repo_root_str)
+    _V_BLACKLIST = load_blacklist(pathlib.Path(cfg_path_str)) if cfg_path_str else []
+
+
+def _verify_session(meta_path_str):
+    meta_path = pathlib.Path(meta_path_str)
+    rel_meta = meta_path.relative_to(_V_REPO_ROOT).as_posix()
+    errors = []
+    warnings = []
+    files_cnt = 0
+    meta_entry = None
+    try:
+        meta = json.loads(meta_path.read_text(encoding="utf-8"))
+    except Exception as e:
+        return (None, 0, [f"[JSON_INVALID] {rel_meta}: {e}"], [])
+
+    missing = REQUIRED_META_KEYS - set(meta.keys())
+    if missing:
+        return (None, 0, [f"[META_MISSING_KEYS] {rel_meta}: {sorted(missing)}"], [])
+    if meta["id"] != meta_path.parent.name:
+        return (None, 0, [f"[META_ID_MISMATCH] {rel_meta}: id={meta['id']} dir={meta_path.parent.name}"], [])
+    if not isinstance(meta["files"], list) or not meta["files"]:
+        return (None, 0, [f"[META_FILES_EMPTY] {rel_meta}"], [])
+
+    meta_entry = (meta["id"], meta_path.parent.relative_to(_V_REPO_ROOT).as_posix())
+    scan_text_file(meta_path, rel_meta, _V_BLACKLIST, errors)
+    files_cnt += 1
+
+    expected_files = list(meta["files"]) + [s["file"] for s in (meta.get("subagents") or [])]
+    for frel in expected_files:
+        fpath = meta_path.parent / frel
+        rel_f = fpath.relative_to(_V_REPO_ROOT).as_posix()
+        if not fpath.is_file():
+            errors.append(f"[MISSING_FILE] {rel_f}")
+            continue
+        sz = fpath.stat().st_size
+        if sz > HARD_FILE_LIMIT:
+            errors.append(f"[FILE_TOO_LARGE] {rel_f}: {sz / (1024 * 1024):.1f} MiB > 95 MiB")
+        elif sz > SOFT_FILE_LIMIT:
+            warnings.append(f"[FILE_WARN_SIZE] {rel_f}: {sz / (1024 * 1024):.1f} MiB > 50 MiB")
+
+        with fpath.open("r", encoding="utf-8", errors="strict") as fh:
+            for lineno, line in enumerate(fh, 1):
+                s = line.strip()
+                if not s:
+                    continue
+                try:
+                    json.loads(s)
+                except json.JSONDecodeError as e:
+                    errors.append(f"[JSONL_INVALID] {rel_f}:{lineno}: {e}")
+                    break
+        scan_text_file(fpath, rel_f, _V_BLACKLIST, errors)
+        files_cnt += 1
+
+    return (meta_entry, files_cnt, errors, warnings)
+
+
 def main():
     parser = argparse.ArgumentParser(description="Verify kander-transcripts schema, JSONL validity, and redaction gates.")
     parser.add_argument("--config", default="redaction.local.json")
     parser.add_argument("--require-config", action="store_true")
+    parser.add_argument("--workers", type=int, default=min(16, os.cpu_count() or 4))
     args = parser.parse_args()
 
     repo_root = pathlib.Path(__file__).resolve().parent.parent
@@ -111,55 +178,19 @@ def main():
     checked_files = 0
 
     transcripts_root = repo_root / "transcripts"
+    meta_paths = [str(p) for p in sorted(transcripts_root.rglob("meta.json"))] if transcripts_root.exists() else []
     meta_ids = {}
-    if transcripts_root.exists():
-        for meta_path in sorted(transcripts_root.rglob("meta.json")):
-            checked_sessions += 1
-            rel_meta = meta_path.relative_to(repo_root).as_posix()
-            try:
-                meta = json.loads(meta_path.read_text(encoding="utf-8"))
-            except Exception as e:
-                errors.append(f"[JSON_INVALID] {rel_meta}: {e}")
-                continue
-            missing = REQUIRED_META_KEYS - set(meta.keys())
-            if missing:
-                errors.append(f"[META_MISSING_KEYS] {rel_meta}: {sorted(missing)}")
-                continue
-            if meta["id"] != meta_path.parent.name:
-                errors.append(f"[META_ID_MISMATCH] {rel_meta}: id={meta['id']} dir={meta_path.parent.name}")
-            if not isinstance(meta["files"], list) or not meta["files"]:
-                errors.append(f"[META_FILES_EMPTY] {rel_meta}")
-                continue
-            meta_ids[meta["id"]] = meta_path.parent.relative_to(repo_root).as_posix()
-
-            scan_text_file(meta_path, rel_meta, blacklist_rules, errors)
-            checked_files += 1
-
-            expected_files = list(meta["files"]) + [s["file"] for s in (meta.get("subagents") or [])]
-            for frel in expected_files:
-                fpath = meta_path.parent / frel
-                rel_f = fpath.relative_to(repo_root).as_posix()
-                if not fpath.is_file():
-                    errors.append(f"[MISSING_FILE] {rel_f}")
-                    continue
-                sz = fpath.stat().st_size
-                if sz > HARD_FILE_LIMIT:
-                    errors.append(f"[FILE_TOO_LARGE] {rel_f}: {sz / (1024 * 1024):.1f} MiB > 95 MiB")
-                elif sz > SOFT_FILE_LIMIT:
-                    warnings.append(f"[FILE_WARN_SIZE] {rel_f}: {sz / (1024 * 1024):.1f} MiB > 50 MiB")
-
-                with fpath.open("r", encoding="utf-8", errors="strict") as fh:
-                    for lineno, line in enumerate(fh, 1):
-                        s = line.strip()
-                        if not s:
-                            continue
-                        try:
-                            json.loads(s)
-                        except json.JSONDecodeError as e:
-                            errors.append(f"[JSONL_INVALID] {rel_f}:{lineno}: {e}")
-                            break
-                scan_text_file(fpath, rel_f, blacklist_rules, errors)
-                checked_files += 1
+    if meta_paths:
+        cfg_arg = str(cfg_path) if cfg_path.is_file() else ""
+        workers = max(1, min(args.workers, len(meta_paths)))
+        with ProcessPoolExecutor(max_workers=workers, initializer=_init_verify_worker, initargs=(cfg_arg, str(repo_root))) as ex:
+            for meta_entry, fcnt, errs, warns in ex.map(_verify_session, meta_paths, chunksize=4):
+                checked_sessions += 1
+                checked_files += fcnt
+                errors.extend(errs)
+                warnings.extend(warns)
+                if meta_entry:
+                    meta_ids[meta_entry[0]] = meta_entry[1]
 
     idx_path = repo_root / "index.jsonl"
     if idx_path.is_file():
