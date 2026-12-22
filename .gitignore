@@ -1,2 +1,24 @@
-.*
+# 未脱敏原始数据与本地暂存（严禁入库）
+raw/
+staging/
+tmp/
 
+# 本地脱敏映射表与私有黑名单配置（严禁入库）
+*.local.json
+*.local.yaml
+*.local.yml
+*.local.toml
+redaction-map*.json
+redaction-rules*.json
+.env
+.env.*
+
+# 常见本地杂项
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+__pycache__/
+*.pyc
+.pytest_cache/
+node_modules/
