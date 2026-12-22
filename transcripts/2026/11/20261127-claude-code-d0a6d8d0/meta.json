@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "id": "20261127-claude-code-d0a6d8d0",
+  "agent": "claude-code",
+  "agent_version": "2.1.332",
+  "models": [
+    "<synthetic>",
+    "claude-opus-5-5"
+  ],
+  "started_at": "2026-11-27T00:48:34+08:00",
+  "ended_at": "2026-11-29T00:42:33+08:00",
+  "source_format": "claude-code-jsonl",
+  "files": [
+    "transcript.jsonl"
+  ],
+  "subagents": [
+    {
+      "id": "sub-2d2f8201",
+      "file": "subagents/sub-2d2f8201.jsonl",
+      "role": null,
+      "models": [
+        "claude-opus-5-5"
+      ]
+    },
+    {
+      "id": "sub-a1faf345",
+      "file": "subagents/sub-a1faf345.jsonl",
+      "role": null,
+      "models": [
+        "claude-opus-5-5"
+      ]
+    }
+  ],
+  "project_scope": "kander",
+  "phase": "v2",
+  "role": null,
+  "title": "现在 kander v2 会保存大量数据，但实际上很多数据并没有保存的价值，尤其是 git commit 相关的。 设计一个 kander gc...",
+  "summary": "使用 claude-code 进行的 Kander 开发会话，阶段：v2。",
+  "tags": [
+    "claude-code",
+    "maintenance"
+  ],
+  "stats": {
+    "turns": 46,
+    "tool_calls": 479,
+    "bytes": 8987814
+  },
+  "redaction": {
+    "policy_version": 1,
+    "redacted_at": "2026-12-22T22:23:56+08:00",
+    "counts": {
+      "secrets": 0,
+      "pii": 50,
+      "paths": 5635,
+      "hosts": 72,
+      "private_projects": 733,
+      "omitted_blocks": 21
+    }
+  }
+}

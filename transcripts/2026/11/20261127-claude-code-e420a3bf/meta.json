@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "id": "20261127-claude-code-e420a3bf",
+  "agent": "claude-code",
+  "agent_version": "2.1.332",
+  "models": [
+    "<synthetic>",
+    "claude-opus-5-5"
+  ],
+  "started_at": "2026-11-27T19:20:35+08:00",
+  "ended_at": "2026-11-27T23:54:23+08:00",
+  "source_format": "claude-code-jsonl",
+  "files": [
+    "transcript.jsonl"
+  ],
+  "subagents": [
+    {
+      "id": "sub-56871175",
+      "file": "subagents/sub-56871175.jsonl",
+      "role": null,
+      "models": [
+        "claude-opus-5-5"
+      ]
+    }
+  ],
+  "project_scope": "kander",
+  "phase": "v2",
+  "role": "worker",
+  "title": "The user named this session \"kb-服务端按项目策略校验审核批次与领取\". This may indicate th...",
+  "summary": "使用 claude-code 进行的 Kander 开发会话，阶段：v2，角色：worker。",
+  "tags": [
+    "claude-code",
+    "worktree"
+  ],
+  "stats": {
+    "turns": 9,
+    "tool_calls": 254,
+    "bytes": 4185002
+  },
+  "redaction": {
+    "policy_version": 1,
+    "redacted_at": "2026-12-22T22:23:56+08:00",
+    "counts": {
+      "secrets": 0,
+      "pii": 18,
+      "paths": 3817,
+      "hosts": 4,
+      "private_projects": 81,
+      "omitted_blocks": 3
+    }
+  }
+}

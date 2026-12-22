@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "id": "20261130-antigravity-b6d177bf",
+  "agent": "antigravity",
+  "agent_version": null,
+  "models": [
+    "gemini-4-neon-medium"
+  ],
+  "started_at": "2026-11-30T14:15:31+08:00",
+  "ended_at": "2026-12-01T14:44:07+08:00",
+  "source_format": "antigravity-full-jsonl",
+  "files": [
+    "transcript.jsonl"
+  ],
+  "subagents": [],
+  "project_scope": "kander",
+  "phase": null,
+  "role": null,
+  "title": "Kander 入门文章写作草稿",
+  "summary": "使用 antigravity 进行的 Kander 开发会话。",
+  "tags": [
+    "antigravity"
+  ],
+  "stats": {
+    "turns": 26,
+    "tool_calls": 147,
+    "bytes": 649100
+  },
+  "redaction": {
+    "policy_version": 1,
+    "redacted_at": "2026-12-22T22:23:56+08:00",
+    "counts": {
+      "secrets": 0,
+      "pii": 12,
+      "paths": 618,
+      "hosts": 39,
+      "private_projects": 51,
+      "omitted_blocks": 0
+    }
+  }
+}

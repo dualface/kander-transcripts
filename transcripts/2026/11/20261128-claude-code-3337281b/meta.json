@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "id": "20261128-claude-code-3337281b",
+  "agent": "claude-code",
+  "agent_version": "2.1.332",
+  "models": [
+    "claude-opus-5-5"
+  ],
+  "started_at": "2026-11-28T11:33:30+08:00",
+  "ended_at": "2026-11-28T12:32:06+08:00",
+  "source_format": "claude-code-jsonl",
+  "files": [
+    "transcript.jsonl"
+  ],
+  "subagents": [
+    {
+      "id": "sub-60b2d202",
+      "file": "subagents/sub-60b2d202.jsonl",
+      "role": null,
+      "models": [
+        "claude-haiku-5-5"
+      ]
+    }
+  ],
+  "project_scope": "kander",
+  "phase": "v2",
+  "role": "worker",
+  "title": "The user named this session \"kb-Notify-PRIVATE_PROJECT_12-after-a-v2-rel...",
+  "summary": "使用 claude-code 进行的 Kander 开发会话，阶段：v2，角色：worker。",
+  "tags": [
+    "claude-code",
+    "release",
+    "worktree"
+  ],
+  "stats": {
+    "turns": 10,
+    "tool_calls": 80,
+    "bytes": 1827465
+  },
+  "redaction": {
+    "policy_version": 1,
+    "redacted_at": "2026-12-22T22:23:56+08:00",
+    "counts": {
+      "secrets": 4,
+      "pii": 8,
+      "paths": 1116,
+      "hosts": 4,
+      "private_projects": 579,
+      "omitted_blocks": 3
+    }
+  }
+}

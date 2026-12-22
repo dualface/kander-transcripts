@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "id": "20261129-claude-code-8d2ccbda",
+  "agent": "claude-code",
+  "agent_version": "2.1.332",
+  "models": [
+    "claude-opus-5-5"
+  ],
+  "started_at": "2026-11-29T20:43:50+08:00",
+  "ended_at": "2026-11-29T21:52:10+08:00",
+  "source_format": "claude-code-jsonl",
+  "files": [
+    "transcript.jsonl"
+  ],
+  "subagents": [
+    {
+      "id": "sub-d8dbb2da",
+      "file": "subagents/sub-d8dbb2da.jsonl",
+      "role": null,
+      "models": [
+        "claude-opus-5-5"
+      ]
+    }
+  ],
+  "project_scope": "kander",
+  "phase": null,
+  "role": null,
+  "title": "我在 HOST_G 上配置 kander server 为 HOST_F:7979，但 HOST_G 上启动 kander 仍然连接 HOST_...",
+  "summary": "使用 claude-code 进行的 Kander 开发会话。",
+  "tags": [
+    "claude-code"
+  ],
+  "stats": {
+    "turns": 14,
+    "tool_calls": 184,
+    "bytes": 2883000
+  },
+  "redaction": {
+    "policy_version": 1,
+    "redacted_at": "2026-12-22T22:23:56+08:00",
+    "counts": {
+      "secrets": 0,
+      "pii": 12,
+      "paths": 1891,
+      "hosts": 342,
+      "private_projects": 147,
+      "omitted_blocks": 3
+    }
+  }
+}

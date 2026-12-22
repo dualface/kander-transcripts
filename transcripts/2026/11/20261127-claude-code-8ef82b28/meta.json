@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "id": "20261127-claude-code-8ef82b28",
+  "agent": "claude-code",
+  "agent_version": "2.1.332",
+  "models": [
+    "claude-opus-5-5"
+  ],
+  "started_at": "2026-11-27T17:13:16+08:00",
+  "ended_at": "2026-11-27T18:40:43+08:00",
+  "source_format": "claude-code-jsonl",
+  "files": [
+    "transcript.jsonl"
+  ],
+  "subagents": [
+    {
+      "id": "sub-72b3c419",
+      "file": "subagents/sub-72b3c419.jsonl",
+      "role": null,
+      "models": [
+        "claude-opus-5-5"
+      ]
+    }
+  ],
+  "project_scope": "kander",
+  "phase": "v2",
+  "role": "worker",
+  "title": "The user named this session \"kb-Scope-idempotency-receipts-by-operation-...",
+  "summary": "使用 claude-code 进行的 Kander 开发会话，阶段：v2，角色：worker。",
+  "tags": [
+    "claude-code",
+    "worktree"
+  ],
+  "stats": {
+    "turns": 7,
+    "tool_calls": 197,
+    "bytes": 3885864
+  },
+  "redaction": {
+    "policy_version": 1,
+    "redacted_at": "2026-12-22T22:23:56+08:00",
+    "counts": {
+      "secrets": 0,
+      "pii": 16,
+      "paths": 3023,
+      "hosts": 6,
+      "private_projects": 76,
+      "omitted_blocks": 3
+    }
+  }
+}
