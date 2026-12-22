@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "id": "20261211-claude-code-0b437244",
+  "agent": "claude-code",
+  "agent_version": "2.1.345",
+  "models": [
+    "claude-opus-5-5"
+  ],
+  "started_at": "2026-12-11T19:53:47+08:00",
+  "ended_at": "2026-12-12T02:54:07+08:00",
+  "source_format": "claude-code-jsonl",
+  "files": [
+    "transcript.jsonl"
+  ],
+  "subagents": [
+    {
+      "id": "sub-721a0c86",
+      "file": "subagents/sub-721a0c86.jsonl",
+      "role": null,
+      "models": [
+        "claude-opus-5-5"
+      ]
+    },
+    {
+      "id": "sub-26b70b9a",
+      "file": "subagents/sub-26b70b9a.jsonl",
+      "role": null,
+      "models": [
+        "claude-opus-5-5"
+      ]
+    },
+    {
+      "id": "sub-0cb3e435",
+      "file": "subagents/sub-0cb3e435.jsonl",
+      "role": null,
+      "models": [
+        "claude-opus-5-5"
+      ]
+    }
+  ],
+  "project_scope": "kander",
+  "phase": null,
+  "role": "worker",
+  "title": "现在任务执行完成后不会自动清理 worktree 了？",
+  "summary": "使用 claude-code 进行的 Kander 开发会话，角色：worker。",
+  "tags": [
+    "claude-code",
+    "worktree"
+  ],
+  "stats": {
+    "turns": 20,
+    "tool_calls": 142,
+    "bytes": 3851604
+  },
+  "redaction": {
+    "policy_version": 1,
+    "redacted_at": "2026-12-22T22:23:56+08:00",
+    "counts": {
+      "secrets": 0,
+      "pii": 36,
+      "paths": 2027,
+      "hosts": 28,
+      "private_projects": 480,
+      "omitted_blocks": 25
+    }
+  }
+}

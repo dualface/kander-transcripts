@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "id": "20261207-claude-code-e169851b",
+  "agent": "claude-code",
+  "agent_version": "2.1.337",
+  "models": [
+    "claude-opus-5-5"
+  ],
+  "started_at": "2026-12-07T11:36:48+08:00",
+  "ended_at": "2026-12-07T13:03:45+08:00",
+  "source_format": "claude-code-jsonl",
+  "files": [
+    "transcript.jsonl"
+  ],
+  "subagents": [
+    {
+      "id": "sub-24909d06",
+      "file": "subagents/sub-24909d06.jsonl",
+      "role": null,
+      "models": [
+        "claude-opus-5-5"
+      ]
+    },
+    {
+      "id": "sub-5718c588",
+      "file": "subagents/sub-5718c588.jsonl",
+      "role": null,
+      "models": [
+        "claude-opus-5-5"
+      ]
+    },
+    {
+      "id": "sub-a3a60114",
+      "file": "subagents/sub-a3a60114.jsonl",
+      "role": null,
+      "models": [
+        "claude-opus-5-5"
+      ]
+    }
+  ],
+  "project_scope": "kander",
+  "phase": null,
+  "role": "leader",
+  "title": "The user named this session \"leader\". This may indicate the session's fo...",
+  "summary": "使用 claude-code 进行的 Kander 开发会话，角色：leader。",
+  "tags": [
+    "claude-code",
+    "leader"
+  ],
+  "stats": {
+    "turns": 17,
+    "tool_calls": 58,
+    "bytes": 1815541
+  },
+  "redaction": {
+    "policy_version": 1,
+    "redacted_at": "2026-12-22T22:23:56+08:00",
+    "counts": {
+      "secrets": 0,
+      "pii": 22,
+      "paths": 1868,
+      "hosts": 11,
+      "private_projects": 936,
+      "omitted_blocks": 60
+    }
+  }
+}

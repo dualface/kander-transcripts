@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "id": "20261218-claude-code-7afd7529",
+  "agent": "claude-code",
+  "agent_version": "2.1.352",
+  "models": [
+    "claude-opus-5-5"
+  ],
+  "started_at": "2026-12-18T20:36:33+08:00",
+  "ended_at": "2026-12-19T01:37:00+08:00",
+  "source_format": "claude-code-jsonl",
+  "files": [
+    "transcript.jsonl"
+  ],
+  "subagents": [],
+  "project_scope": "kander",
+  "phase": null,
+  "role": null,
+  "title": "查一下这个问题： - HOST_F 上有一个已经失控的 Kander 测试 TestDeliverConflictAndManualViaCom...",
+  "summary": "使用 claude-code 进行的 Kander 开发会话。",
+  "tags": [
+    "claude-code"
+  ],
+  "stats": {
+    "turns": 25,
+    "tool_calls": 178,
+    "bytes": 4205871
+  },
+  "redaction": {
+    "policy_version": 1,
+    "redacted_at": "2026-12-22T22:23:56+08:00",
+    "counts": {
+      "secrets": 6,
+      "pii": 49,
+      "paths": 2170,
+      "hosts": 1112,
+      "private_projects": 351,
+      "omitted_blocks": 39
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "id": "20261207-claude-code-57a1eacd",
+  "agent": "claude-code",
+  "agent_version": "2.1.337",
+  "models": [
+    "claude-opus-5-5"
+  ],
+  "started_at": "2026-12-07T17:20:14+08:00",
+  "ended_at": "2026-12-07T20:09:41+08:00",
+  "source_format": "claude-code-jsonl",
+  "files": [
+    "transcript.jsonl"
+  ],
+  "subagents": [
+    {
+      "id": "sub-805eb722",
+      "file": "subagents/sub-805eb722.jsonl",
+      "role": null,
+      "models": [
+        "claude-opus-5-5"
+      ]
+    }
+  ],
+  "project_scope": "kander",
+  "phase": null,
+  "role": null,
+  "title": "参考 ~/works/PRIVATE_PROJECT_6 的做法，为 kander 发布 winget 安装包",
+  "summary": "使用 claude-code 进行的 Kander 开发会话。",
+  "tags": [
+    "claude-code"
+  ],
+  "stats": {
+    "turns": 16,
+    "tool_calls": 155,
+    "bytes": 3572453
+  },
+  "redaction": {
+    "policy_version": 1,
+    "redacted_at": "2026-12-22T22:23:56+08:00",
+    "counts": {
+      "secrets": 0,
+      "pii": 19,
+      "paths": 1164,
+      "hosts": 6,
+      "private_projects": 277,
+      "omitted_blocks": 20
+    }
+  }
+}
